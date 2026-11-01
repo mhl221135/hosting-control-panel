@@ -345,6 +345,10 @@ only, refreshes upstream images, rebuilds custom images, validates Compose, and
 recreates changed containers.
 Nginx Proxy Manager is pinned to the tested `2.15.0` release; the upgrade script
 pulls that image as a required step instead of silently retaining an older local image.
+The internal nginx image is pinned to `1.31.7-alpine`, phpMyAdmin to
+`5.2.3-apache` (PHP 8.3.36), and the panel and control agent build on Node 24.
+Update these services separately and verify them before proceeding to MySQL or
+NPM, whose upgrades require database and certificate-issuance checks.
 
 The published port mappings retain the existing stack layout:
 

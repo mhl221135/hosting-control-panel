@@ -18,6 +18,20 @@ in `README.md`, `STACK_OVERVIEW.md`, and `docs/`.
   unrelated records and honor the HA primary/witness fence. The standalone
   `/root/wix-ddns.py` cron script is a temporary operator-managed bridge.
 
+## Security Release Follow-Up
+
+- Upgrade NPM from 2.15.0 to 2.16.0 after taking a verified NPM database and
+  certificate-state snapshot. The standby MySQL is read-only, so its NPM
+  backend cannot run the new schema migration until a controlled promotion;
+  validate that path and DNS-challenge certificate renewal before rollout.
+- Upgrade both MySQL 8.4 instances from 8.4.11 to a patched 8.4.13 image,
+  one host at a time, after confirming backup capacity, a restorable database
+  snapshot, and an HA recovery path. Never update both database containers at
+  once.
+- Review the next pinned cloudflared, Syncthing, Redis, and File Browser
+  releases separately. File Browser's upstream is archived; plan a maintained
+  replacement before relying on it long term.
+
 ## 1. High Availability
 
 The current two-host system already provides one-way Syncthing website/runtime

@@ -1,6 +1,6 @@
 FROM restic/restic:0.18.1 AS restic
 
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 

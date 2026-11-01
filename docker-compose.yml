@@ -240,7 +240,7 @@ services:
       - hosting-net
 
   hosting-nginx:
-    image: nginx:alpine
+    image: nginx:1.31.7-alpine
     container_name: hosting-nginx
     restart: unless-stopped
     volumes:
@@ -319,7 +319,7 @@ services:
       - hosting-net
 
   hosting-phpmyadmin:
-    image: phpmyadmin:5.2.2-apache
+    image: phpmyadmin:5.2.3-apache
     container_name: hosting-phpmyadmin
     restart: always
     environment:
