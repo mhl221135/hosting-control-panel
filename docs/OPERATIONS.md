@@ -308,6 +308,38 @@ REBUILD-FORMER-PRIMARY`, creates a final logical recovery point, and leaves HP
 authoritative. Success is recorded in
 `/etc/hosting-control/former-primary-rebuild.json`; it does not switch DNS.
 
+### Moving The Primary To A New WAN IPv4
+
+Keep HP serving through the planned move; do not power off OPI5 until HP has
+promoted and public website checks pass. The automatic failback timer must not
+return traffic while OPI5's new address, port forwarding, and NPM reachability
+are still being checked. Use the controlled failback procedure in
+`HIGH_AVAILABILITY.md` after OPI5 has received HP's latest database recovery.
+
+On a running hosting host, the saved panel Cloudflare DNS token can preview
+exact-match A-record changes across its active zones without printing the
+token. Use the real old and new public IPv4 values:
+
+```bash
+./scripts/cloudflare-replace-ip.sh --from OLD_IPV4 --to NEW_IPV4 --preview
+./scripts/cloudflare-replace-ip.sh --from OLD_IPV4 --to NEW_IPV4 --apply \
+  --confirm OLD_IPV4:NEW_IPV4
+```
+
+Preview lists every matching hostname, including any non-hosting services on
+the same old IP. Apply updates only A records whose content still exactly
+matches the old IP, preserves proxy/TTL settings, and verifies each write.
+It does not change CNAME/AAAA records or Cloudflare tunnel routes. A partial
+failure is safe to rerun with the same arguments; only records still on the
+old IP will be selected. Review the full preview before apply.
+
+**Do not run this as the sole failback step while HP's tunnel cutover is
+active.** Tunnel rollback restores the recorded pre-cutover A values, which
+may contain the old IP and overwrite the result. Plan the new-IP DNS
+reconciliation together with controlled failback, and keep HP serving until
+the new origin has been verified externally. Zones outside the configured
+Cloudflare account require changes at their own DNS provider.
+
 ## Promotion Readiness Preflight
 
 Before beginning a promotion, use the non-mutating preflight from the panel

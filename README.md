@@ -877,6 +877,9 @@ replacement tool changes only A records whose content exactly matches the
 selected old IP, across every active zone available to the configured
 Cloudflare token. It preserves proxy and TTL settings, requires confirmation,
 and reports each changed hostname.
+For a WAN-IP move, `scripts/cloudflare-replace-ip.sh` offers a read-only
+CLI preview and a separately confirmed exact-match apply using the panel's
+stored token. See `docs/OPERATIONS.md` for the HA failback ordering warning.
 
 ## Cloudflare Security
 
